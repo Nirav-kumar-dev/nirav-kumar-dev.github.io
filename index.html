@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nirav Kumar — Full-Stack Developer & UI/UX</title>
+<title>Nirav Kumar — Student, Developer &amp; Maker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -247,7 +247,25 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 5%
 .port-card:hover { transform: translateY(-6px); box-shadow: 0 22px 56px rgba(0,0,0,0.12); }
 .port-img-wrap { overflow: hidden; position: relative; }
 .port-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform .5s; }
-.port-card:hover .port-img { transform: scale(1.06); }
+.port-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform .5s;
+}
+.port-placeholder i { font-size: 2.4rem; color: var(--coral); }
+.port-placeholder span { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: .04em; line-height: 1; color: var(--white); }
+.port-placeholder small { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); font-weight: 600; }
+.port-card:hover .port-img,
+.port-card:hover .port-placeholder { transform: scale(1.06); }
 .port-cat-tag { position: absolute; bottom: .65rem; left: .65rem; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); color: white; font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .28rem .75rem; border-radius: 100px; }
 .port-arrow { position: absolute; bottom: .65rem; right: .65rem; width: 28px; height: 28px; background: var(--white); color: var(--black); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: background .3s, color .3s; }
 .port-arrow:hover { background: var(--coral); color: white; }
@@ -349,8 +367,8 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
 
   <div class="hero-left">
     <div class="floating-tags">
-      <span class="ftag ftag-1"><i class="fa-solid fa-bolt" style="margin-right: 4px;"></i> Full-Stack</span>
-      <span class="ftag ftag-coral ftag-2">UI/UX Expert</span>
+      <span class="ftag ftag-1"><i class="fa-solid fa-bolt" style="margin-right: 4px;"></i> Developer &amp; Maker</span>
+      <span class="ftag ftag-coral ftag-2">RC &amp; Electronics</span>
     </div>
 
     <div class="hero-img-comp">
@@ -359,12 +377,12 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
     </div>
 
     <div class="hero-text-block">
-      <p class="hi-row"><em>Hi</em>, I'm Nirav Kumar</p>
+      <p class="hi-row"><em>Hi</em>, I'm Nirav Kumar (Mohit)</p>
       <div class="hero-sig">Nirav Kumar</div>
-      <h1 class="hero-h1">Full-Stack,<br>Product UI/UX<br>& Development.</h1>
+      <h1 class="hero-h1">Student,<br>Developer<br>&amp; Maker.</h1>
       <div class="bio-card">
         <div class="bio-card-text">
-          <p>5+ Years of Expertise. 50+ Websites Delivered. Full-stack developer crafting high-performance digital experiences.</p>
+          <p>50+ websites &amp; web experiments since 2021. Combining software, electronics &amp; engineering at Codiv.</p>
           <a href="mailto:nivaaroma@gmail.com">nivaaroma@gmail.com</a>
         </div>
         <div class="bio-badge">Let's<br>Work<br>Together</div>
@@ -374,10 +392,10 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
 
   <div class="hero-right">
     <h2 class="hero-r-headline">
-      Full-Stack Developer Crafting<br>
-      Immersive, User-Friendly<br>
-      Experiences Through Code,<br>
-      Systems & Visual Design.
+      Student, Developer &amp; Maker<br>
+      Combining Software Development<br>
+      With Electronics, Robotics<br>
+      &amp; Practical Engineering.
     </h2>
 
     <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
@@ -386,31 +404,31 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
         <img src="https://i.postimg.cc/NFrGspDR/1775104630428-png.png" class="hr-img" alt="NK">
       </div>
       <div>
-        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.4rem;letter-spacing:-.02em;line-height:1;">5.00</div>
-        <div class="stars">★★★★★</div>
-        <div style="font-size:.7rem;color:var(--gray);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:.2rem;">Client Rating</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.4rem;letter-spacing:-.02em;line-height:1;">MIT</div>
+        <div class="stars">Gyan Niketan · Class IX</div>
+        <div style="font-size:.7rem;color:var(--gray);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:.2rem;">Long-Term Ambition · 2026–27</div>
       </div>
     </div>
 
     <div class="stats-box">
       <div class="stats-row">
         <div class="stat-cell">
-          <div class="sn">05<sup>+</sup></div>
-          <div class="sl">Years Experience</div>
+          <div class="sn">2021</div>
+          <div class="sl">Started Journey</div>
         </div>
         <div class="stat-cell">
           <div class="sn">50<sup>+</sup></div>
-          <div class="sl">Total Projects</div>
+          <div class="sl">Websites &amp; Experiments</div>
         </div>
       </div>
       <div class="stats-row">
         <div class="stat-cell">
           <div class="sn">04</div>
-          <div class="sl">Industries</div>
+          <div class="sl">Core Disciplines</div>
         </div>
         <div class="stat-cell">
-          <div class="sn">100<sup>%</sup></div>
-          <div class="sl">Completion Rate</div>
+          <div class="sn">IX</div>
+          <div class="sl">Class · 2026–27</div>
         </div>
       </div>
     </div>
@@ -430,185 +448,257 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
     </div>
     <div style="opacity:0;transform:translateX(28px);transition:all .8s .1s">
       <div class="sec-label">// Who I Am</div>
-      <h2 class="sec-h">The Developer<br><span>Behind</span> the Craft</h2>
+      <h2 class="sec-h">The Builder<br><span>Behind</span> the Craft</h2>
       <div class="dvdr"></div>
-      <p class="about-p">I'm <strong>Nirav Kumar</strong> — a full-stack developer who started building real web experiences early and never stopped. While others write code, I obsess over every pixel and every interaction.</p>
-      <p class="about-p">Since <strong>2021</strong>, I've delivered <strong>50+ complete websites</strong> across healthcare, gaming, fitness, and business. My first client found me on <strong>TikTok</strong> — I built my client system execution-first.</p>
-      <p class="about-p">I work at the intersection of technical precision and design intuition — building systems that are powerful under the hood and beautiful on the surface.</p>
+      <p class="about-p">I'm <strong>Nirav Kumar</strong> (also called <strong>Mohit</strong>) — a student, developer, and maker at <strong>Gyan Niketan Senior Secondary School</strong> (<strong>Class IX, 2026–27</strong>), born 01/09/2009. My long-term ambition is to study at <strong>MIT</strong>.</p>
+      <p class="about-p">My documented project-building journey started in <strong>2021</strong> (with earlier unrecorded builds before that). I've built more than <strong>50 websites and web experiments</strong>, got my first freelance client through <strong>TikTok</strong>, and run an independent development studio called <strong>Codiv</strong>.</p>
+      <p class="about-p">I love combining software development with electronics and engineering — progressing from miniature hydraulic and locomotive models to an award-winning <strong>Arduino Bluetooth Car</strong> and an <strong>RC F-22 Raptor</strong> with a custom ESP8266 flight controller.</p>
       <div class="chips">
-        <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">JavaScript</span>
-        <span class="chip">HTML/CSS</span><span class="chip">UI/UX</span><span class="chip">APIs</span><span class="chip">Arduino</span>
+        <span class="chip">HTML/CSS/JS</span><span class="chip">React</span><span class="chip">Python</span>
+        <span class="chip">Arduino Uno</span><span class="chip">ESP8266</span><span class="chip">ESP32</span>
+        <span class="chip">MPU6050</span><span class="chip">Robotics &amp; IoT</span><span class="chip">RC Aircraft</span>
+        <span class="chip">Railway Models</span><span class="chip">Aerospace</span><span class="chip">AI &amp; ML</span>
+        <span class="chip">3D Modelling</span><span class="chip">Game Dev</span><span class="chip">Gaming</span>
+        <span class="chip">DIY Engineering</span>
       </div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="skills">
-  <div class="sec-label">// Expertise</div>
+  <div class="sec-label">// Technical Skills</div>
   <h2 class="sec-h">Technical <span>Capabilities</span></h2>
   <div class="dvdr"></div>
   <div class="skills-grid">
     <div class="skill-card">
       <span class="sk-ico"><i class="fa-solid fa-palette"></i></span>
-      <div class="sk-cat">Frontend</div>
+      <div class="sk-cat">Web Development</div>
       <div class="sk-tags">
-        <span class="sk-t">HTML5</span><span class="sk-t">CSS3</span><span class="sk-t">JavaScript</span>
-        <span class="sk-t">React</span><span class="sk-t">Animations</span><span class="sk-t">Responsive</span>
+        <span class="sk-t">HTML</span><span class="sk-t">CSS</span><span class="sk-t">JavaScript</span>
+        <span class="sk-t">React</span><span class="sk-t">Full-stack</span><span class="sk-t">API Integration</span>
+        <span class="sk-t">Responsive Design</span><span class="sk-t">UI/UX</span><span class="sk-t">3D Web Dev</span>
       </div>
     </div>
     <div class="skill-card" style="transition-delay:.08s">
-      <span class="sk-ico"><i class="fa-solid fa-gear"></i></span>
-      <div class="sk-cat">Backend</div>
+      <span class="sk-ico"><i class="fa-solid fa-microchip"></i></span>
+      <div class="sk-cat">Electronics &amp; Embedded</div>
       <div class="sk-tags">
-        <span class="sk-t">Node.js</span><span class="sk-t">REST APIs</span>
-        <span class="sk-t">API Integration</span><span class="sk-t">Full-stack</span>
+        <span class="sk-t">Arduino Uno</span><span class="sk-t">ESP8266</span><span class="sk-t">ESP32</span>
+        <span class="sk-t">MPU6050</span><span class="sk-t">Sensors</span><span class="sk-t">Microcontrollers</span>
+        <span class="sk-t">Robotics</span><span class="sk-t">IoT</span><span class="sk-t">Motor Drivers</span>
+        <span class="sk-t">Servo Motors</span><span class="sk-t">ESC Integration</span>
       </div>
     </div>
     <div class="skill-card" style="transition-delay:.16s">
-      <span class="sk-ico"><i class="fa-solid fa-pen-nib"></i></span>
-      <div class="sk-cat">UI/UX Design</div>
+      <span class="sk-ico"><i class="fa-solid fa-brain"></i></span>
+      <div class="sk-cat">AI &amp; Programming</div>
       <div class="sk-tags">
-        <span class="sk-t">Experience Design</span><span class="sk-t">Micro-interactions</span>
-        <span class="sk-t">Prototyping</span><span class="sk-t">Conversion UX</span>
+        <span class="sk-t">Python</span><span class="sk-t">ML Experiments</span>
+        <span class="sk-t">AI Model Training</span><span class="sk-t">Data Processing</span>
+        <span class="sk-t">Flood-Risk Systems</span><span class="sk-t">Transformer Experiments</span>
       </div>
     </div>
     <div class="skill-card" style="transition-delay:.24s">
-      <span class="sk-ico"><i class="fa-solid fa-microchip"></i></span>
-      <div class="sk-cat">Electronics & More</div>
+      <span class="sk-ico"><i class="fa-solid fa-cubes"></i></span>
+      <div class="sk-cat">Creative &amp; Engineering</div>
       <div class="sk-tags">
-        <span class="sk-t">Arduino</span><span class="sk-t">Sensors</span>
-        <span class="sk-t">Automation</span><span class="sk-t">IoT Basics</span>
+        <span class="sk-t">Blender</span><span class="sk-t">Fusion 360</span>
+        <span class="sk-t">DaVinci Resolve</span><span class="sk-t">Unity</span>
       </div>
     </div>
   </div>
+  <p style="font-size:.78rem;color:var(--gray);margin-top:1.2rem;">Some creative, AI, and engineering tools listed above are areas of active learning and interest rather than confirmed mastery.</p>
 </section>
 
 <section class="sec sec-alt services-wrap" id="services">
-  <div class="svc-bg-text">SERVICE</div>
+  <div class="svc-bg-text">CODIV</div>
   <div class="svc-header">
     <div>
-      <div class="sec-label">// What I Do</div>
-      <h2 class="sec-h" style="margin-bottom:0">My <span>Services</span></h2>
+      <div class="sec-label">// Codiv Studio</div>
+      <h2 class="sec-h" style="margin-bottom:0">What I <span>Build</span></h2>
     </div>
-    <div class="svc-right-label">SERVICES ↓</div>
+    <div class="svc-right-label">FOCUS ↓</div>
   </div>
   <div class="accordion">
     <div class="acc-item open">
       <div class="acc-hd" onclick="toggleAcc(this)">
-        <span class="acc-t">Full Website Development</span>
+        <span class="acc-t">Custom &amp; Business Websites</span>
         <span class="acc-btn">+</span>
       </div>
-      <div class="acc-body"><div class="acc-inner">End-to-end website development — from architecture and design to deployment. Clean, maintainable code. Fast performance. No compromises on quality or delivery timeline.</div></div>
+      <div class="acc-body"><div class="acc-inner">Custom websites, business websites, and landing pages built through my independent development studio Codiv — focused on responsive design and clean user experiences.</div></div>
     </div>
     <div class="acc-item">
       <div class="acc-hd" onclick="toggleAcc(this)">
-        <span class="acc-t">UI/UX Design</span>
+        <span class="acc-t">UI/UX &amp; Website Redesign</span>
         <span class="acc-btn">+</span>
       </div>
-      <div class="acc-body"><div class="acc-inner">My primary strength. Creating interfaces that don't just look beautiful — they guide users naturally toward action. Every detail is intentional, every interaction has purpose.</div></div>
+      <div class="acc-body"><div class="acc-inner">Designing intuitive layouts, modernizing existing websites, and improving usability across desktop and mobile devices.</div></div>
     </div>
     <div class="acc-item">
       <div class="acc-hd" onclick="toggleAcc(this)">
-        <span class="acc-t">Custom Web Systems</span>
+        <span class="acc-t">Software Development</span>
         <span class="acc-btn">+</span>
       </div>
-      <div class="acc-body"><div class="acc-inner">APIs, automation, dashboards, and interactive systems built for real-world scale and performance. If you can imagine it, I can engineer it.</div></div>
+      <div class="acc-body"><div class="acc-inner">Web applications, API integrations, Python data-processing experiments, and AI-powered educational concepts like Apex Study OS for CBSE Classes 7–10.</div></div>
     </div>
     <div class="acc-item">
       <div class="acc-hd" onclick="toggleAcc(this)">
-        <span class="acc-t">Business Websites</span>
+        <span class="acc-t">IoT &amp; Embedded Development</span>
         <span class="acc-btn">+</span>
       </div>
-      <div class="acc-body"><div class="acc-inner">Conversion-focused websites for brands and businesses. Designed to generate leads, build trust, and drive measurable growth from day one.</div></div>
+      <div class="acc-body"><div class="acc-inner">Microcontroller-based builds with Arduino Uno, ESP8266, ESP32, sensors, motor drivers, servos, ESCs, and custom Wi-Fi web configuration interfaces.</div></div>
     </div>
   </div>
-  <p class="svc-tagline">"Not just building websites — <strong>creating experiences users remember.</strong>"</p>
+  <p class="svc-tagline">Independent web &amp; IoT studio — <strong><a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--black);text-decoration:none;border-bottom:1.5px solid var(--coral);">Codiv ↗</a></strong> · <a href="https://www.instagram.com/codiv.build/" target="_blank" rel="noopener noreferrer" style="color:var(--gray);text-decoration:none;">@codiv.build</a></p>
 </section>
 
 <section class="sec" id="portfolio">
   <div class="port-header">
     <div class="port-title-block">
       <span class="port-bg-t">PORTFOLIO</span>
-      <div class="port-title">Latest <span>Portfolio</span></div>
+      <div class="port-title">Featured <span>Projects</span></div>
     </div>
-    <a href="#contact" style="background:var(--black);color:white;padding:.7rem 1.6rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;transition:background .3s;white-space:nowrap;display:inline-block;" onmouseover="this.style.background='var(--coral)'" onmouseout="this.style.background='var(--black)'">Explore All →</a>
+    <a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" style="background:var(--black);color:white;padding:.7rem 1.6rem;border-radius:100px;text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;transition:background .3s;white-space:nowrap;display:inline-block;" onmouseover="this.style.background='var(--coral)'" onmouseout="this.style.background='var(--black)'">Visit Codiv ↗</a>
   </div>
   <div class="port-grid">
     <div class="port-card">
       <div class="port-img-wrap">
-        <img src="https://i.postimg.cc/nrMwPMBN/Screenshot-20260319-195015-2.jpg" alt="Healthcare" class="port-img">
+        <img src="https://i.postimg.cc/nrMwPMBN/Screenshot-20260319-195015-2.jpg" alt="Nalanda Advance Healthcare" class="port-img">
         <span class="port-cat-tag">Healthcare</span>
-        <a href="https://nalanda-advance-healthcare.github.io/Hospital-/" target="_blank" class="port-arrow">↗</a>
+        <a href="https://nalanda-advance-healthcare.github.io/Hospital-/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
       </div>
       <div class="port-body">
         <div class="port-name">Nalanda Advance Healthcare</div>
-        <p class="port-desc">Clean, professional healthcare interface. Real client delivery with structured UI for usability.</p>
+        <p class="port-desc">Clean, professional healthcare interface. Real website delivery with structured UI for usability.</p>
       </div>
     </div>
     <div class="port-card" style="transition-delay:.07s">
       <div class="port-img-wrap">
-        <img src="https://i.postimg.cc/PJtdpbGK/Screenshot-20260319-203112-3.jpg" alt="Pixel Gang" class="port-img">
+        <img src="https://i.postimg.cc/PJtdpbGK/Screenshot-20260319-203112-3.jpg" alt="PixelGang SMP" class="port-img">
         <span class="port-cat-tag">Gaming</span>
-        <a href="https://mohitk43131.github.io/Pixelgang-minecraft-smp.com/" target="_blank" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Pixelgang-minecraft-smp.com/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
       </div>
       <div class="port-body">
-        <div class="port-name">Pixel Gang SMP</div>
-        <p class="port-desc">High-energy gaming community website with dynamic, personality-driven design.</p>
+        <div class="port-name">PixelGang SMP</div>
+        <p class="port-desc">Minecraft community website built with dynamic, personality-driven design.</p>
       </div>
     </div>
     <div class="port-card" style="transition-delay:.14s">
       <div class="port-img-wrap">
-        <img src="https://i.postimg.cc/htByHCck/Screenshot-20260322-084343-2.jpg" alt="Fitness" class="port-img">
+        <img src="https://i.postimg.cc/htByHCck/Screenshot-20260322-084343-2.jpg" alt="Life OS Fitness" class="port-img">
         <span class="port-cat-tag">Fitness</span>
-        <a href="https://mohitk43131.github.io/Fitness/" target="_blank" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Fitness/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
       </div>
       <div class="port-body">
-        <div class="port-name">Life OS — Fitness Platform</div>
+        <div class="port-name">Life OS / Fitness Website</div>
         <p class="port-desc">Clean UI built around user motivation and structured content hierarchy.</p>
       </div>
     </div>
     <div class="port-card" style="transition-delay:.21s">
       <div class="port-img-wrap">
-        <img src="https://i.postimg.cc/tRD41cM9/Screenshot-20260322-084359.png" alt="F22" class="port-img">
-        <span class="port-cat-tag">Creative UI</span>
-        <a href="https://mohitk43131.github.io/Car/" target="_blank" class="port-arrow">↗</a>
+        <img src="https://i.postimg.cc/tRD41cM9/Screenshot-20260322-084359.png" alt="F-22 Raptor Showcase" class="port-img">
+        <span class="port-cat-tag">Showcase</span>
+        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
       </div>
       <div class="port-body">
-        <div class="port-name">F22 Raptor Showcase</div>
-        <p class="port-desc">Immersive presentation-style website with visual storytelling and dramatic design.</p>
+        <div class="port-name">F-22 Raptor Showcase Website</div>
+        <p class="port-desc">Presentation-style showcase website created for my RC F-22 Raptor project.</p>
+      </div>
+    </div>
+    <div class="port-card" style="transition-delay:.07s">
+      <div class="port-img-wrap">
+        <div class="port-placeholder">
+          <i class="fa-solid fa-jet-fighter"></i>
+          <span>RC F-22 Raptor</span>
+          <small>Aug 2025 – Mar 2026 · ESP8266 + MPU6050</small>
+        </div>
+        <span class="port-cat-tag">Aerospace</span>
+        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+      </div>
+      <div class="port-body">
+        <div class="port-name">RC F-22 Raptor &amp; Flight Controller</div>
+        <p class="port-desc">Custom ESP8266-based flight controller, MPU6050 gyro/accel stabilization logic, servo elevons, ESC integration, and Wi-Fi AP web configuration server.</p>
+      </div>
+    </div>
+    <div class="port-card" style="transition-delay:.14s">
+      <div class="port-img-wrap">
+        <div class="port-placeholder">
+          <i class="fa-solid fa-water"></i>
+          <span>AQUASHIELD</span>
+          <small>NASA GPM IMERG · Python &amp; ML</small>
+        </div>
+        <span class="port-cat-tag">AI &amp; Flood Mgmt</span>
+      </div>
+      <div class="port-body">
+        <div class="port-name">AQUASHIELD</div>
+        <p class="port-desc">AI-assisted hydraulic flood-management concept with satellite rainfall experiments, storage basins, diversion channels, spillways, and a Bihar exhibition model.</p>
+      </div>
+    </div>
+    <div class="port-card" style="transition-delay:.21s">
+      <div class="port-img-wrap">
+        <div class="port-placeholder">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>PADD X1</span>
+          <small>Experimental · ESP32-CAM &amp; Sensors</small>
+        </div>
+        <span class="port-cat-tag">Experimental IoT</span>
+      </div>
+      <div class="port-body">
+        <div class="port-name">PADD X1</div>
+        <p class="port-desc">Experimental environmental monitoring &amp; SD-card logging system using ESP32-CAM, ESP8266, DHT11, BMP180, Ultrasonic, MAX4466, VL53L0X, LDR, and wireless UI concept.</p>
+      </div>
+    </div>
+    <div class="port-card" style="transition-delay:.28s">
+      <div class="port-img-wrap">
+        <div class="port-placeholder">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Apex Study OS</span>
+          <small>CBSE Classes 7–10 · AI &amp; Desktop App</small>
+        </div>
+        <span class="port-cat-tag">Software · AI</span>
+        <a href="https://github.com/Nirav-kumar-dev/apex-study" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+      </div>
+      <div class="port-body">
+        <div class="port-name">Apex Study OS</div>
+        <p class="port-desc">AI-powered educational application concept for CBSE Classes 7–10 — planned AI academic help, study management, Firebase auth, cloud sync, and Windows desktop app.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="sec sec-dark" id="experience" style="position:relative;overflow:hidden;">
-  <div class="exp-bg-n">50+</div>
+  <div class="exp-bg-n">21–26</div>
   <div class="exp-inner">
     <div>
-      <div class="exp-label-s">// The Journey</div>
-      <div class="exp-big">50+<br>Sites</div>
-      <p class="exp-desc-text">Delivered since 2021. Self-taught, self-built, client-proven. Every project raised the standard higher.</p>
+      <div class="exp-label-s">// Engineering Journey</div>
+      <div class="exp-big">50+<br>Builds</div>
+      <p class="exp-desc-text">Documented project-building journey since 2021 (with smaller unrecorded projects before 2021). Spanning mechanical models, embedded robotics, RC aircraft, and 50+ websites.</p>
     </div>
     <div class="exp-cards">
       <div class="exp-card">
-        <div class="exp-ico"><i class="fa-solid fa-bullseye"></i></div>
-        <div class="exp-ct">Started Early</div>
-        <p class="exp-cd">Began building web experiences from a young age — ahead of the curve from day one.</p>
+        <div class="exp-ico"><i class="fa-solid fa-truck"></i></div>
+        <div class="exp-ct">2021–2023 · Hydraulic Dump Truck &amp; Locomotives</div>
+        <p class="exp-cd">Built a miniature hydraulic dump truck and collected four static display locomotive models (not working models).</p>
       </div>
-      <div class="exp-card" style="transition-delay:.1s">
-        <div class="exp-ico"><i class="fa-solid fa-mobile-screen"></i></div>
-        <div class="exp-ct">First Client via TikTok</div>
-        <p class="exp-cd">Built my own client acquisition system — proving execution matters more than credentials.</p>
+      <div class="exp-card" style="transition-delay:.08s">
+        <div class="exp-ico"><i class="fa-solid fa-train"></i></div>
+        <div class="exp-ct">2023 · WAG-12B Locomotive</div>
+        <p class="exp-cd">Built my first detailed working WAG-12B locomotive model — a major milestone in mechanical model building.</p>
       </div>
-      <div class="exp-card" style="transition-delay:.2s">
-        <div class="exp-ico"><i class="fa-solid fa-hospital"></i></div>
-        <div class="exp-ct">Multi-Industry Delivery</div>
-        <p class="exp-cd">Healthcare, gaming, fitness, business — versatile, adaptable, always delivering.</p>
+      <div class="exp-card" style="transition-delay:.16s">
+        <div class="exp-ico"><i class="fa-solid fa-car-side"></i></div>
+        <div class="exp-ct">Dec 2024 · Arduino Bluetooth Car</div>
+        <p class="exp-cd">Started Arduino Uno in Mar/May 2024. Built BT &amp; voice-controlled car with auto indicators, reverse/brake/headlights, servo steering, motor driver, buzzer horn &amp; rechargeable battery. School exhibition: Excellent rating &amp; best project in the whole school.</p>
       </div>
-      <div class="exp-card" style="transition-delay:.3s">
-        <div class="exp-ico"><i class="fa-solid fa-rocket"></i></div>
-        <div class="exp-ct">Premium Standard</div>
-        <p class="exp-cd">Building top 1% web experiences for clients who want results, not excuses.</p>
+      <div class="exp-card" style="transition-delay:.24s">
+        <div class="exp-ico"><i class="fa-solid fa-jet-fighter"></i></div>
+        <div class="exp-ct">Aug 2025 – Mar 2026 · RC F-22 Raptor</div>
+        <p class="exp-cd">Built my first RC F-22 Raptor with a custom ESP8266 + MPU6050 flight controller, stabilization logic, elevon servos, ESC integration &amp; Wi-Fi AP web config server.</p>
+      </div>
+      <div class="exp-card" style="transition-delay:.32s">
+        <div class="exp-ico"><i class="fa-solid fa-code"></i></div>
+        <div class="exp-ct">2021 – Present · Codiv &amp; First Client via TikTok</div>
+        <p class="exp-cd">Built 50+ websites &amp; web experiments, landed my first freelance client through TikTok, and run independent studio Codiv.</p>
       </div>
     </div>
   </div>
@@ -620,12 +710,14 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
   <div class="dvdr"></div>
   <div class="contact-grid">
     <div class="contact-info">
-      <h3>Ready to create something extraordinary?</h3>
-      <p>Whether you have a clear vision or just a spark — I'm ready to talk. I work with clients who want more than a basic website.</p>
+      <h3>Ready to build something extraordinary?</h3>
+      <p>Whether you want to collaborate on software, web development through Codiv, electronics, or engineering projects — reach out anytime.</p>
       <div class="c-socs">
-        <a href="#" class="c-soc"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Email</a>
-        <a href="https://www.linkedin.com/in/nirav-kumar-9205833b8?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="c-soc"><i class="fa-brands fa-linkedin" style="margin-right: 6px;"></i> LinkedIn</a>
-        <a href="#" class="c-soc"><i class="fa-brands fa-github" style="margin-right: 6px;"></i> GitHub</a>
+        <a href="mailto:nivaaroma@gmail.com" class="c-soc"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Email</a>
+        <a href="https://www.linkedin.com/in/nirav-kumar-9205833b8?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="c-soc"><i class="fa-brands fa-linkedin" style="margin-right: 6px;"></i> LinkedIn</a>
+        <a href="https://github.com/Nirav-kumar-dev" target="_blank" rel="noopener noreferrer" class="c-soc"><i class="fa-brands fa-github" style="margin-right: 6px;"></i> GitHub</a>
+        <a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" class="c-soc"><i class="fa-solid fa-globe" style="margin-right: 6px;"></i> Codiv</a>
+        <a href="https://www.instagram.com/codiv.build/" target="_blank" rel="noopener noreferrer" class="c-soc"><i class="fa-brands fa-instagram" style="margin-right: 6px;"></i> Instagram</a>
       </div>
     </div>
     <form class="cform" id="cForm" onsubmit="sendMail(event)">
@@ -643,8 +735,8 @@ footer { background: var(--black); padding: 1.6rem 5%; display: flex; align-item
 
 <footer>
   <span class="fl">NK<span>.</span></span>
-  <span class="ft">© 2024 Nirav Kumar · Built with obsession.</span>
-  <span class="ftag2">Full-Stack · UI/UX · Premium</span>
+  <span class="ft">© 2026 Nirav Kumar (Mohit) · Gyan Niketan · Class IX (2026–27).</span>
+  <span class="ftag2">Student · Developer · Maker</span>
 </footer>
 
 <script>
