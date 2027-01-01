@@ -34,6 +34,9 @@ html { scroll-behavior: smooth; }
   --fw-regular: 400; --fw-bold: 700;
   --lh-tight: .95; --lh-body: 1.5;
   --ls-tight: -.02em;
+  /* micro-interactions: one timing and curve everywhere */
+  --mi-dur: 150ms;
+  --mi-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (max-width: 767px) { :root { --grid-cols: 4; --grid-margin: 20px; } }
 body { background: var(--bg); color: var(--black); font-family: 'Barlow', sans-serif; overflow-x: hidden; cursor: none; }
@@ -622,6 +625,72 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
   .pin-progress { display: none; }
 }
 
+/* ══════ MICRO-INTERACTIONS (150ms, one curve, no gratuitous motion) ══════ */
+a, button, .acc-hd { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Unified transition timing & curve */
+.hcta-p, .port-cta, .sub-btn, .acc-btn,
+.nav-links a, .hero-link, .hero-mail, .c-soc, .svc-tagline a, .mobile-menu a, .port-arrow,
+.skill-card, .port-card, .exp-card, .stat-cell, .acc-hd, .acc-t {
+  transition: color var(--mi-dur) var(--mi-ease), background-color var(--mi-dur) var(--mi-ease), border-color var(--mi-dur) var(--mi-ease), opacity var(--mi-dur) var(--mi-ease), transform var(--mi-dur) var(--mi-ease);
+}
+.btn-arrow { display: inline-block; transition: transform var(--mi-dur) var(--mi-ease); }
+
+/* Portfolio CTA button (replaces inline hover handlers) */
+.port-cta { background: var(--ink); color: var(--on-accent); padding: var(--space-2) var(--space-4); border-radius: 100px; text-decoration: none; font-weight: 700; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); }
+.port-cta:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Hover: small color change + 2px arrow move, no gratuitous card/button jump */
+.hcta-p:hover, .sub-btn:hover, .port-cta:hover { transform: none; }
+.hcta-p:hover .btn-arrow, .port-cta:hover .btn-arrow, .sub-btn:hover .btn-arrow,
+.svc-tagline a:hover .btn-arrow, .port-arrow:hover .btn-arrow, .port-card:hover .port-arrow .btn-arrow {
+  transform: translateX(2px);
+}
+.skill-card:hover, .port-card:hover { transform: none; border-color: var(--ink-soft); }
+.skill-card::after { display: none; }
+.port-card:hover .port-img, .port-card:hover .port-placeholder { transform: none; }
+.port-card:hover .port-arrow { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.exp-card:hover { border-color: var(--ink-soft); }
+.stat-cell:hover { background: rgba(32,23,22,.03); }
+.hero-mail:hover { color: var(--accent); }
+.svc-tagline a:hover { color: var(--accent) !important; }
+
+/* Press: scale down to 0.97 at once, return softly on release */
+.hcta-p:active, .port-cta:active, .sub-btn:active:not(:disabled), .acc-btn:active,
+.nav-links a:active, .hero-link:active, .hero-mail:active, .c-soc:active, .port-arrow:active,
+.acc-hd:active, .port-card:active {
+  transform: scale(0.97);
+  transition-duration: 0ms;
+}
+
+/* Focus: clear keyboard ring everywhere */
+a:focus-visible, button:focus-visible, .acc-hd:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#home a:focus-visible, nav.nav-dark a:focus-visible {
+  outline: 2px solid #fffaf8;
+  outline-offset: 3px;
+}
+
+/* Async button states inside the submit button itself */
+.sub-btn .btn-spin { display: none; width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; }
+.sub-btn[data-state="loading"] { background: var(--ink-soft); color: var(--on-accent); cursor: progress; opacity: 1; }
+.sub-btn[data-state="loading"] .btn-spin { display: inline-block; animation: btnSpin 650ms linear infinite; }
+.sub-btn[data-state="loading"] .btn-arrow { display: none; }
+.sub-btn[data-state="success"] { background: var(--ink); color: var(--on-accent); opacity: 1; }
+.sub-btn[data-state="success"] .btn-arrow { display: none; }
+.sub-btn[data-state="error"] { background: var(--accent); color: var(--on-accent); opacity: 1; }
+.sub-btn[data-state="error"] .btn-arrow { display: none; }
+@keyframes btnSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-arrow, .hcta-p:active, .port-cta:active, .sub-btn:active, .c-soc:active, .port-arrow:active, .acc-hd:active, .port-card:active {
+    transform: none !important;
+  }
+  .sub-btn[data-state="loading"] .btn-spin { animation: none; }
+}
+
 /* DEV-ONLY GRID OVERLAY (G key) */
 .grid-overlay { position: fixed; inset: 0; z-index: 99999; pointer-events: none; display: none; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); column-gap: var(--grid-gap); padding-inline: var(--grid-margin); }
 .grid-overlay.on { display: grid; }
@@ -664,7 +733,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
     <p class="hi-row"><em>Hi</em>, I'm Nirav Kumar (Mohit)</p>
     <h1 class="hero-h1">Student, Developer &amp; Maker.</h1>
     <p class="hero-sub">50+ websites &amp; web experiments since 2021. Combining software, electronics &amp; engineering at Codiv.</p>
-    <a href="#portfolio" class="hcta-p">View Work →</a>
+    <a href="#portfolio" class="hcta-p">View Work <span class="btn-arrow" aria-hidden="true">→</span></a>
     <a href="#contact" class="hero-link">Hire Me</a>
   </div>
   <div class="hero-visual" id="hero3d">
@@ -704,6 +773,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
     h1.textContent = '';
     h1.appendChild(wrap);
     main.classList.add('reveal-play');
+    setTimeout(function () { main.classList.remove('reveal-play'); }, 1350);
   } catch (_) {
     h1.innerHTML = orig;
     h1.removeAttribute('aria-label');
@@ -834,35 +904,35 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
   </div>
   <div class="accordion">
     <div class="acc-item open">
-      <div class="acc-hd" onclick="toggleAcc(this)">
+      <div class="acc-hd" tabindex="0" role="button" aria-expanded="true" onclick="toggleAcc(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAcc(this);}">
         <span class="acc-t">Custom &amp; Business Websites</span>
         <span class="acc-btn">+</span>
       </div>
       <div class="acc-body"><div class="acc-inner">Custom websites, business websites, and landing pages built through my independent development studio Codiv — focused on responsive design and clean user experiences.</div></div>
     </div>
     <div class="acc-item">
-      <div class="acc-hd" onclick="toggleAcc(this)">
+      <div class="acc-hd" tabindex="0" role="button" aria-expanded="false" onclick="toggleAcc(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAcc(this);}">
         <span class="acc-t">UI/UX &amp; Website Redesign</span>
         <span class="acc-btn">+</span>
       </div>
       <div class="acc-body"><div class="acc-inner">Designing intuitive layouts, modernizing existing websites, and improving usability across desktop and mobile devices.</div></div>
     </div>
     <div class="acc-item">
-      <div class="acc-hd" onclick="toggleAcc(this)">
+      <div class="acc-hd" tabindex="0" role="button" aria-expanded="false" onclick="toggleAcc(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAcc(this);}">
         <span class="acc-t">Software Development</span>
         <span class="acc-btn">+</span>
       </div>
       <div class="acc-body"><div class="acc-inner">Web applications, API integrations, Python data-processing experiments, and AI-powered educational concepts like Apex Study OS for CBSE Classes 7–10.</div></div>
     </div>
     <div class="acc-item">
-      <div class="acc-hd" onclick="toggleAcc(this)">
+      <div class="acc-hd" tabindex="0" role="button" aria-expanded="false" onclick="toggleAcc(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAcc(this);}">
         <span class="acc-t">IoT &amp; Embedded Development</span>
         <span class="acc-btn">+</span>
       </div>
       <div class="acc-body"><div class="acc-inner">Microcontroller-based builds with Arduino Uno, ESP8266, ESP32, sensors, motor drivers, servos, ESCs, and custom Wi-Fi web configuration interfaces.</div></div>
     </div>
   </div>
-  <p class="svc-tagline">Independent web &amp; IoT studio — <strong><a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--black);text-decoration:none;border-bottom:1.5px solid var(--ink);">Codiv ↗</a></strong> · <a href="https://www.instagram.com/codiv.build/" target="_blank" rel="noopener noreferrer" style="color:var(--gray);text-decoration:none;">@codiv.build</a></p>
+  <p class="svc-tagline">Independent web &amp; IoT studio — <strong><a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--black);text-decoration:none;border-bottom:1.5px solid var(--ink);">Codiv <span class="btn-arrow" aria-hidden="true">↗</span></a></strong> · <a href="https://www.instagram.com/codiv.build/" target="_blank" rel="noopener noreferrer" style="color:var(--gray);text-decoration:none;">@codiv.build</a></p>
 </section>
 
 <section class="sec" id="portfolio">
@@ -871,14 +941,14 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
       <span class="port-bg-t" aria-hidden="true">PORTFOLIO</span>
       <div class="port-title">Featured <span>Projects</span></div>
     </div>
-    <a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" style="background:var(--black);color:var(--on-accent);padding:var(--space-2) var(--space-4);border-radius:100px;text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;transition:background .3s;white-space:nowrap;display:inline-block;" onmouseover="this.style.background='var(--coral)'" onmouseout="this.style.background='var(--black)'">Visit Codiv ↗</a>
+    <a href="https://codiv.codiv.workers.dev/" target="_blank" rel="noopener noreferrer" class="port-cta">Visit Codiv <span class="btn-arrow" aria-hidden="true">↗</span></a>
   </div>
   <div class="port-grid">
     <div class="port-card">
       <div class="port-img-wrap">
         <img src="https://i.postimg.cc/nrMwPMBN/Screenshot-20260319-195015-2.jpg" alt="Nalanda Advance Healthcare" class="port-img">
         <span class="port-cat-tag">Healthcare</span>
-        <a href="https://nalanda-advance-healthcare.github.io/Hospital-/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://nalanda-advance-healthcare.github.io/Hospital-/" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">Nalanda Advance Healthcare</div>
@@ -889,7 +959,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
       <div class="port-img-wrap">
         <img src="https://i.postimg.cc/PJtdpbGK/Screenshot-20260319-203112-3.jpg" alt="PixelGang SMP" class="port-img">
         <span class="port-cat-tag">Gaming</span>
-        <a href="https://mohitk43131.github.io/Pixelgang-minecraft-smp.com/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Pixelgang-minecraft-smp.com/" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">PixelGang SMP</div>
@@ -900,7 +970,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
       <div class="port-img-wrap">
         <img src="https://i.postimg.cc/htByHCck/Screenshot-20260322-084343-2.jpg" alt="Life OS Fitness" class="port-img">
         <span class="port-cat-tag">Fitness</span>
-        <a href="https://mohitk43131.github.io/Fitness/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Fitness/" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">Life OS / Fitness Website</div>
@@ -911,7 +981,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
       <div class="port-img-wrap">
         <img src="https://i.postimg.cc/tRD41cM9/Screenshot-20260322-084359.png" alt="F-22 Raptor Showcase" class="port-img">
         <span class="port-cat-tag">Showcase</span>
-        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">F-22 Raptor Showcase Website</div>
@@ -926,7 +996,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
           <small>Aug 2025 – Mar 2026 · ESP8266 + MPU6050</small>
         </div>
         <span class="port-cat-tag">Aerospace</span>
-        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://mohitk43131.github.io/Car/" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">RC F-22 Raptor &amp; Flight Controller</div>
@@ -969,7 +1039,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
           <small>CBSE Classes 7–10 · AI &amp; Desktop App</small>
         </div>
         <span class="port-cat-tag">Software · AI</span>
-        <a href="https://github.com/Nirav-kumar-dev/apex-study" target="_blank" rel="noopener noreferrer" class="port-arrow">↗</a>
+        <a href="https://github.com/Nirav-kumar-dev/apex-study" target="_blank" rel="noopener noreferrer" class="port-arrow"><span class="btn-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="port-body">
         <div class="port-name">Apex Study OS</div>
@@ -1041,7 +1111,7 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
       <div class="fg"><label>Email *</label><input type="email" id="fe" placeholder="john@company.com" required></div>
       <div class="fg"><label>Project Description *</label><textarea id="fm" placeholder="Tell me about your project — goals, timeline, requirements..." required></textarea></div>
       <div class="fmsg" id="fMsg"></div>
-      <button type="submit" class="sub-btn" id="sb"><span id="sbT">Send Message</span> <span>→</span></button>
+      <button type="submit" class="sub-btn" id="sb" data-state="idle"><span class="btn-spin" aria-hidden="true"></span><span id="sbT" aria-live="polite">Send Message</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
     </form>
   </div>
 </section>
@@ -1060,11 +1130,30 @@ nav.nav-dark .hamburger span { background: #fffaf8; }
   });
 })();
 
+let sbResetTimer = 0;
+function setSubmitState(state, label) {
+  const btn = document.getElementById('sb');
+  const txt = document.getElementById('sbT');
+  if (!btn || !txt) return;
+  clearTimeout(sbResetTimer);
+  btn.dataset.state = state;
+  btn.disabled = state === 'loading';
+  btn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
+  txt.textContent = label;
+  if (state === 'success' || state === 'error') {
+    sbResetTimer = setTimeout(() => {
+      btn.dataset.state = 'idle';
+      btn.disabled = false;
+      btn.setAttribute('aria-busy', 'false');
+      txt.textContent = 'Send Message';
+    }, 3000);
+  }
+}
+
 async function sendMail(e) {
   e.preventDefault();
-  const btn = document.getElementById('sb');
   const msg = document.getElementById('fMsg');
-  
+
   // Get values
   const name = document.getElementById('fn').value.trim();
   const phone = document.getElementById('ph').value.trim();
@@ -1074,11 +1163,11 @@ async function sendMail(e) {
   if(!name || !phone || !email || !message) {
     msg.className = 'fmsg err';
     msg.textContent = '⚠️ Please fill all fields.';
+    setSubmitState('error', 'Fill all fields');
     return;
   }
 
-  btn.disabled = true;
-  document.getElementById('sbT').textContent = 'Sending...';
+  setSubmitState('loading', 'Sending…');
   msg.className = 'fmsg';
 
   // These keys now EXACTLY match your custom EmailJS template: {{Name}}, {{Phone}}, etc.
@@ -1095,22 +1184,28 @@ async function sendMail(e) {
     
     msg.className = 'fmsg ok';
     msg.textContent = "✅ Sent! I'll reply within 24 hours.";
+    setSubmitState('success', '✓ Message Sent');
     document.getElementById('cForm').reset();
   } catch (err) {
     console.error('EMAILJS ERROR:', err);
     msg.className = 'fmsg err';
     msg.textContent = '❌ Error sending. Check browser console!';
-  } finally {
-    btn.disabled = false;
-    document.getElementById('sbT').textContent = 'Send Message';
+    setSubmitState('error', '! Failed — Retry');
   }
 }
 
 function toggleAcc(hd){
   const item=hd.parentElement;
   const wasOpen=item.classList.contains('open');
-  document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
-  if(!wasOpen)item.classList.add('open');
+  document.querySelectorAll('.acc-item').forEach(i=>{
+    i.classList.remove('open');
+    const h=i.querySelector('.acc-hd');
+    if(h) h.setAttribute('aria-expanded','false');
+  });
+  if(!wasOpen){
+    item.classList.add('open');
+    hd.setAttribute('aria-expanded','true');
+  }
 }
 
 // Cursor
